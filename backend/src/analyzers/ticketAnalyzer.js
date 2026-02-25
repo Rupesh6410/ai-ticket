@@ -6,7 +6,7 @@ export function analyzeTicket(message) {
   let matchedKeywords = [];
   let category = "Other";
 
-  // CATEGORY DETECTION
+  
   for (const [cat, keywords] of Object.entries(rules.categories)) {
     for (const word of keywords) {
       if (text.includes(word)) {
@@ -16,7 +16,7 @@ export function analyzeTicket(message) {
     }
   }
 
-  // CUSTOM SECURITY RULE
+  
   for (const word of rules.customRules.security) {
     if (text.includes(word)) {
       return {
@@ -29,12 +29,12 @@ export function analyzeTicket(message) {
     }
   }
 
-  // URGENCY
+  
   const urgencySignals = rules.urgencyKeywords.filter((word) =>
     text.includes(word)
   );
 
-  // PRIORITY
+  
   let priority = "P2";
 
   if (
