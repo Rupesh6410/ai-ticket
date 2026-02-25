@@ -138,6 +138,12 @@ Each service has its own container:
 - backend → API server
 - frontend → Static UI
 
+#  Test run command
+
+```bash
+npm test
+```
+
 
 # 📜 License
 
